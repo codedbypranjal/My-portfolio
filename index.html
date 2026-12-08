@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pranjal Sapkota — Applied AI &amp; Software Engineering</title>
+  <meta name="description" content="Pranjal Sapkota builds MCP-based AI systems, RAG assistants and Python automations that plug into real business workflows. Applied AI and software engineering, Nepal." />
+  <meta name="theme-color" content="#0b1626" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <!-- First paint is already dark: no white flash before the CSS bundle arrives. -->
+  <style>html,body{background:#0b1626;color:#efe7d6}</style>
+  <script>
+    // js: scripts run. motion: animations allowed. preload: hero waits for fonts + first frame.
+    (function (d) {
+      var c = d.documentElement.classList; c.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('motion', 'preload');
+      // Fail-safe: if the bundle never boots, never leave content hidden.
+      setTimeout(function () { if (!window.__booted) c.remove('motion', 'preload'); }, 4000);
+    })(document);
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared SVG definitions: entrance goo filters and the ink clip used by project previews. -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="goo-0" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="2" seed="4" result="noise" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0" result="blur" />
+        <feDisplacementMap in="blur" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="disp" />
+        <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
+      </filter>
+      <filter id="goo-1" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.013 0.024" numOctaves="2" seed="11" result="noise" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0" result="blur" />
+        <feDisplacementMap in="blur" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="disp" />
+        <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
+      </filter>
+      <clipPath id="ink-clip" clipPathUnits="objectBoundingBox">
+        <path class="ink-clip__path" d="M0.5 0.5Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Fixed chrome (direct children of body so the difference blend reaches the page). -->
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="Pranjal Sapkota, back to top">
+      <!-- Monogram: upright P, italic S stepped down-right (the hero name in miniature). Instrument Serif outlines. -->
+      <svg class="brand__mark" viewBox="14 -5 717 1129" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round">
+        <path class="brand__p" d="M34 720Q19 720 19 709Q19 700 32 697L55 693Q76 689 82.5 682Q89 675 89 654V66Q89 45 82.5 38Q76 31 55 27L32 23Q19 20 19 11Q19 0 34 0H243Q302 0 347 25.5Q392 51 417 96Q442 141 442 200Q442 257 417 301Q392 345 348 369.5Q304 394 246 394H174Q160 394 160 408V650Q160 671 168 678.5Q176 686 204 691L241 697Q252 699 252 708Q252 720 237 720ZM160 314Q160 369 227 369Q292 369 329.5 323Q367 277 367 197Q367 115 329 70Q291 25 221 25Q160 25 160 65Z" />
+        <path class="brand__s" d="M453 1119Q425 1119 393.5 1113Q362 1107 334.5 1096.5Q307 1086 291 1072Q286 1067 284.5 1062Q283 1057 285 1047L313 890Q316 872 329 872Q341 872 341 892L342 931Q344 1015 371 1052Q398 1089 459 1089Q515 1089 552 1048.5Q589 1008 589 940Q589 896 565 848Q541 800 498 752Q447 695 422.5 648Q398 601 398 549Q398 508 418 469.5Q438 431 478.5 405.5Q519 380 582 380Q669 380 715 419Q729 430 725 452L697 598Q694 613 683 613Q672 613 670 596L669 575Q665 494 646.5 451.5Q628 409 573 409Q533 409 509 427Q485 445 474 471.5Q463 498 463 524Q463 553 471 579.5Q479 606 498.5 635.5Q518 665 552 707Q600 764 627 816Q654 868 654 917Q654 976 627.5 1021.5Q601 1067 556 1093Q511 1119 453 1119Z" />
+      </svg>
+    </a>
+    <div class="site-header__actions">
+      <button class="pill pill--ghost" type="button" data-chat-open aria-haspopup="dialog" aria-controls="chat">
+        <span class="pill__dot" aria-hidden="true"></span>Ask AI
+      </button>
+      <button class="pill pill--solid menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span class="roll" aria-hidden="true"><span class="roll__track"><span>Menu</span><span>Close</span></span></span>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- Full-screen menu -->
+  <div class="menu" id="menu" data-menu>
+    <div class="menu__inner">
+      <nav class="menu__nav" aria-label="Sections">
+        <ol>
+          <li><a href="#about" data-menu-link><span class="menu__idx">01</span><span class="menu__label"><span>About</span></span></a></li>
+          <li><a href="#experience" data-menu-link><span class="menu__idx">02</span><span class="menu__label"><span>Experience</span></span></a></li>
+          <li><a href="#work" data-menu-link><span class="menu__idx">03</span><span class="menu__label"><span>Work</span></span></a></li>
+          <li><a href="#toolkit" data-menu-link><span class="menu__idx">04</span><span class="menu__label"><span>Toolkit</span></span></a></li>
+          <li><a href="#education" data-menu-link><span class="menu__idx">05</span><span class="menu__label"><span>Education</span></span></a></li>
+          <li><a href="#contact" data-menu-link><span class="menu__idx">06</span><span class="menu__label"><span>Contact</span></span></a></li>
+        </ol>
+      </nav>
+      <div class="menu__aside">
+        <p class="label">Get in touch</p>
+        <a class="menu__mail" href="mailto:pranjalsapkota77@gmail.com">pranjalsapkota77@gmail.com</a>
+        <ul class="menu__social">
+          <li><a href="https://www.linkedin.com/in/pranjal-sapkota-11b5b840b/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/codedbypranjal" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.instagram.com/pranjal.spk__/" target="_blank" rel="noopener" aria-label="Instagram, @pranjal.spk__">Instagram <span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="label" data-clock="long">Nepal</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assistant (frontend placeholder; see src/modules/chat/chatApi.js) -->
+  <div class="chat" id="chat" data-chat>
+    <div class="chat__scrim" data-chat-close></div>
+    <section class="chat__panel" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+      <header class="chat__head">
+        <div>
+          <p class="label">Assistant <span class="chat__badge">Preview</span></p>
+          <h2 class="chat__title" id="chat-title">Ask about Pranjal</h2>
+        </div>
+        <button class="chat__close" type="button" data-chat-close aria-label="Close assistant">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+        </button>
+      </header>
+      <div class="chat__log" data-chat-log role="log" aria-live="polite"></div>
+      <div class="chat__suggest" data-chat-suggest>
+        <button type="button">What does he build with MCP?</button>
+        <button type="button">Tell me about the HR assistant</button>
+        <button type="button">Which cloud tools does he use?</button>
+      </div>
+      <form class="chat__form" data-chat-form>
+        <label class="sr-only" for="chat-input">Your question</label>
+        <input id="chat-input" name="message" type="text" autocomplete="off" maxlength="500" placeholder="Ask about projects, skills or experience" />
+        <button type="submit" aria-label="Send question">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </form>
+      <p class="chat__note">Not connected yet. Answers will come from Pranjal's CV through a FastAPI backend.</p>
+    </section>
+  </div>
+
+  <!-- Floating project preview (desktop hover) -->
+  <div class="preview" aria-hidden="true" data-preview>
+    <div class="preview__clip"><img alt="" decoding="async" /></div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" data-hero>
+      <canvas class="hero__ink" aria-hidden="true" data-ink></canvas>
+      <figure class="hero__portrait" data-hero-portrait>
+        <img src="/portrait.webp" width="990" height="1279" alt="Portrait of Pranjal Sapkota" decoding="async" fetchpriority="high" />
+      </figure>
+      <div class="hero__rule" aria-hidden="true" data-hero-rule></div>
+
+      <div class="hero__layout">
+        <div class="hero__id" data-hero-id>
+          <h1 class="hero__name" aria-label="Pranjal Sapkota">
+            <span class="hero__name-line" data-goo="0" aria-hidden="true">Pranjal</span>
+            <span class="hero__name-line hero__name-line--offset" data-goo="1" aria-hidden="true">Sapkota</span>
+          </h1>
+        </div>
+
+        <div class="hero__side">
+          <div class="hero__top">
+            <p class="hero__meta" data-hero-meta><span>Based in Nepal</span><span data-clock="short">NPT</span></p>
+            <p class="hero__intro" data-hero-intro>I build MCP-based AI systems, RAG assistants and Python automations that plug into the tools a business already runs on.</p>
+            <a class="link-roll" href="#work" data-hero-intro>
+              <span class="link-roll__label"><span class="link-roll__track"><span>Selected work</span><span aria-hidden="true">Selected work</span></span></span>
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </div>
+
+          <div class="hero__bottom">
+            <div class="hero__meta-row">
+              <p class="hero__meta" data-hero-meta><span>Applied AI &amp;</span><span>Software Engineering</span></p>
+              <p class="hero__meta hero__meta--end" data-hero-meta><span>Now building at</span><span>Genese Solution</span></p>
+            </div>
+            <p class="hero__statement">
+              <span class="ml"><span>Agents</span></span>
+              <span class="ml"><span>That Do</span></span>
+              <span class="ml"><span>Real Work.</span></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero__hint label" aria-hidden="true" data-hero-hint>Move to spread the ink</p>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <p class="section-label label" data-reveal><span>01</span><span>About</span></p>
+      <div class="about__grid">
+        <dl class="facts" data-stagger>
+          <div class="facts__row" data-reveal><dt class="label">Based</dt><dd>Nepal</dd></div>
+          <div class="facts__row" data-reveal><dt class="label">Studying</dt><dd>B.E. Information Technology<br />NCIT · Pokhara University</dd></div>
+          <div class="facts__row" data-reveal><dt class="label">Now</dt><dd>Applied AI Executive, Genese Solution<br />Junior Software Engineer, The Diplomat Nepal</dd></div>
+          <div class="facts__row" data-reveal><dt class="label">Focus</dt><dd>Applied AI systems, process automation, API &amp; MCP integration, cloud deployment</dd></div>
+        </dl>
+
+        <div class="about__body">
+          <h2 class="sr-only" id="about-title">About</h2>
+          <p class="statement" data-word-reveal>I’m an IT engineering undergraduate who builds AI that plugs into real work: <span class="hl">MCP-based systems</span> that connect tools, APIs and services, <span class="hl">RAG assistants</span> grounded in company knowledge, and <span class="hl">Python automations</span> that retire repetitive manual effort. Around the code, I map workflows, write proposals for international clients and teach.</p>
+
+          <ul class="stats" data-stagger>
+            <li class="stats__item" data-reveal>
+              <span class="stats__num"><span data-count="600">600</span>+</span>
+              <span class="stats__label">international recipients on the e-magazine portal I built</span>
+            </li>
+            <li class="stats__item" data-reveal>
+              <span class="stats__num"><span data-count="8">8</span>&thinsp;hr</span>
+              <span class="stats__label">hands-on MCP workshop I designed and delivered</span>
+            </li>
+            <li class="stats__item" data-reveal>
+              <span class="stats__num"><span data-count="2">2</span></span>
+              <span class="stats__label">roles in parallel: applied AI and software engineering</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience" aria-labelledby="exp-title">
+      <div class="gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="section-label label" data-reveal><span>02</span><span>Experience</span></p>
+      <h2 class="display display--stair" id="exp-title" data-lines>
+        <span class="ml"><span>Experience</span></span>
+        <span class="ml ml--indent"><span>&amp; Leadership</span></span>
+      </h2>
+
+      <div class="ledger">
+        <div class="ledger__head label" aria-hidden="true">
+          <span>No.</span><span>Role</span><span>Organisation</span><span>Type</span><span>Tenure</span>
+        </div>
+        <ol class="ledger__rows" data-ledger>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" aria-expanded="false" aria-controls="exp-1">
+              <span class="ledger__fill" aria-hidden="true"></span>
+              <span class="ledger__no">01</span>
+              <span class="ledger__role">Applied AI Executive</span>
+              <span class="ledger__org">Genese Solution</span>
+              <span class="ledger__type">Part-time</span>
+              <span class="ledger__tenure">Present · 6 mo</span>
+              <span class="ledger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="exp-1">
+              <div class="ledger__detail-inner">
+                <p class="label">UK-headquartered technology company</p>
+                <ul>
+                  <li>Build and implement MCP-based AI systems that connect tools, APIs and services to support business tasks and multi-step workflows.</li>
+                  <li>Map operational requirements into practical system workflows and contribute to implementation and refinement.</li>
+                  <li>Develop websites for clients in India and take part in client-facing discussions and solution communication.</li>
+                  <li>Prepare proposals for international clients, organising project scope and solution information into client-ready material.</li>
+                  <li>Deliver AI learning sessions to trainees, including an 8-hour hands-on workshop on building an MCP-powered business assistant.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" aria-expanded="false" aria-controls="exp-2">
+              <span class="ledger__fill" aria-hidden="true"></span>
+              <span class="ledger__no">02</span>
+              <span class="ledger__role">Junior Software Engineer</span>
+              <span class="ledger__org">The Diplomat Nepal</span>
+              <span class="ledger__type">Remote</span>
+              <span class="ledger__tenure">Present · 9 mo</span>
+              <span class="ledger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="exp-2">
+              <div class="ledger__detail-inner">
+                <ul>
+                  <li>Developed a unified portal for managing e-magazines and their distribution, with centralised records and access for a network of 600+ international recipients.</li>
+                  <li>Implemented workflows to manage e-magazine issues, recipient information and distribution records from one system.</li>
+                  <li>Developed bulk-email delivery for e-magazines, proposals and invitations, replacing fragmented spreadsheet handling and repetitive message preparation.</li>
+                  <li>Contribute to digital communications by designing social media posts and news visuals in Canva.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" aria-expanded="false" aria-controls="exp-3">
+              <span class="ledger__fill" aria-hidden="true"></span>
+              <span class="ledger__no">03</span>
+              <span class="ledger__role">Executive Committee Member</span>
+              <span class="ledger__org">AWS User Group Nepal</span>
+              <span class="ledger__type">Community</span>
+              <span class="ledger__tenure">Ongoing</span>
+              <span class="ledger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="exp-3">
+              <div class="ledger__detail-inner">
+                <ul>
+                  <li>Support the planning and delivery of community meetups, hands-on technical sessions and events hosted at educational institutions.</li>
+                  <li>Take primary responsibility for sponsorships and partnerships, engaging prospective sponsors and building collaborations with organisations.</li>
+                  <li>Host and anchor events, and help create opportunities for members to connect with industry.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" aria-expanded="false" aria-controls="exp-4">
+              <span class="ledger__fill" aria-hidden="true"></span>
+              <span class="ledger__no">04</span>
+              <span class="ledger__role">Sales Executive</span>
+              <span class="ledger__org">The Ambassadors Club Nepal</span>
+              <span class="ledger__type">Partnerships</span>
+              <span class="ledger__tenure">3 mo</span>
+              <span class="ledger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="exp-4">
+              <div class="ledger__detail-inner">
+                <ul>
+                  <li>Built strategic relationships with CEOs, directors and organisational leaders, presenting partnership opportunities, subscriptions and collaborative initiatives.</li>
+                  <li>Represented the organisation in professional communications and partnership proposals.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" aria-expanded="false" aria-controls="exp-5">
+              <span class="ledger__fill" aria-hidden="true"></span>
+              <span class="ledger__no">05</span>
+              <span class="ledger__role">Exam Supervisor → Asst. Centre Superintendent</span>
+              <span class="ledger__org">Government of Nepal · PSC</span>
+              <span class="ledger__type">Seasonal</span>
+              <span class="ledger__tenure">On-site</span>
+              <span class="ledger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="exp-5">
+              <div class="ledger__detail-inner">
+                <p class="label">Public Service Commission examinations</p>
+                <ul>
+                  <li>Supervised and supported examinations, maintaining discipline and adherence to protocols across multiple examination formats.</li>
+                  <li>Managed candidate attendance, answer-script distribution and collection, and enforcement of examination security procedures.</li>
+                  <li>Promoted to Assistant Examination Centre Superintendent: verifying candidate identity and documentation, authorising additional answer sheets and confirming procedural compliance.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" aria-expanded="false" aria-controls="exp-6">
+              <span class="ledger__fill" aria-hidden="true"></span>
+              <span class="ledger__no">06</span>
+              <span class="ledger__role">Contract English Instructor, Grade 11</span>
+              <span class="ledger__org">Himalaya College, Koteshwor</span>
+              <span class="ledger__type">Contract</span>
+              <span class="ledger__tenure">Part-time</span>
+              <span class="ledger__icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="exp-6">
+              <div class="ledger__detail-inner">
+                <ul>
+                  <li>Taught English to Grade 11 students on a contract, non-full-time basis.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__stage" data-ring-stage>
+        <p class="work__count"><span>07</span> selected</p>
+        <div class="ring">
+          <h2 class="work__word" id="work-title">Work</h2>
+          <div class="ring__spin" data-ring aria-hidden="true"></div>
+        </div>
+        <p class="work__hint label" aria-hidden="true">Scroll to turn<br />Open a project below</p>
+      </div>
+
+      <div class="section work__index">
+        <p class="section-label label" data-reveal><span>03</span><span>Selected work</span></p>
+        <ol class="projects" data-projects>
+          <li class="project" data-plate="/plates/portal.svg">
+            <button class="project__row" type="button" aria-expanded="false" aria-controls="proj-1">
+              <span class="project__no">01</span>
+              <span class="project__title">E-Magazine Distribution Portal</span>
+              <span class="project__tags">Workflows · Bulk email · Records</span>
+              <span class="project__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </button>
+            <div class="project__detail" id="proj-1">
+              <div class="project__detail-inner">
+                <img class="project__plate" src="/plates/portal.svg" width="800" height="600" loading="lazy" alt="Ink illustration of an e-magazine issue fanning out to a list of recipients." />
+                <div class="project__copy">
+                  <p class="label">Professional work · The Diplomat Nepal</p>
+                  <p>A unified portal for managing e-magazines and their distribution, with centralised records and access for 600+ international recipients. Issues, recipient information and distribution records live in one system, and bulk email handles delivery of magazines, proposals and invitations, replacing spreadsheet juggling and repetitive message preparation.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="project" data-plate="/plates/hr-assistant.svg">
+            <button class="project__row" type="button" aria-expanded="false" aria-controls="proj-2">
+              <span class="project__no">02</span>
+              <span class="project__title">AI-powered HR Knowledge Assistant</span>
+              <span class="project__tags">RAG · Knowledge base · Chatbot</span>
+              <span class="project__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </button>
+            <div class="project__detail" id="proj-2">
+              <div class="project__detail-inner">
+                <img class="project__plate" src="/plates/hr-assistant.svg" width="800" height="600" loading="lazy" alt="Ink illustration of a chat conversation answered from cited HR documents." />
+                <div class="project__copy">
+                  <p class="label">RAG workflow · Employee chatbot</p>
+                  <p>A conversational assistant backed by a structured HR knowledge base and a RAG workflow. It answers employee questions from company HR information (leave details, holidays, event dates, internal rules and policies) and guides new employees through facilities, regulations and the code of conduct.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="project" data-plate="/plates/nepse.svg">
+            <button class="project__row" type="button" aria-expanded="false" aria-controls="proj-3">
+              <span class="project__no">03</span>
+              <span class="project__title">NEPSE Live Price Tracker &amp; SMS Alerts</span>
+              <span class="project__tags">Python · BeautifulSoup · SMS</span>
+              <span class="project__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </button>
+            <div class="project__detail" id="proj-3">
+              <div class="project__detail-inner">
+                <img class="project__plate" src="/plates/nepse.svg" width="800" height="600" loading="lazy" alt="Ink illustration of a price line crossing a dashed target level and triggering an SMS alert." />
+                <div class="project__copy">
+                  <p class="label">Market monitoring utility</p>
+                  <p>Built because tracking stock prices during classes was impossible. It retrieves market prices with BeautifulSoup, monitors configurable price levels and sends an SMS when a tracked stock crosses its target, so there's no need for constant manual checking, even when mobile data is off.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="project" data-plate="/plates/imposter.svg">
+            <button class="project__row" type="button" aria-expanded="false" aria-controls="proj-4">
+              <span class="project__no">04</span>
+              <span class="project__title">Imposter-ko</span>
+              <span class="project__tags">Co-created · Game flow · Hosting</span>
+              <span class="project__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </button>
+            <div class="project__detail" id="proj-4">
+              <div class="project__detail-inner">
+                <img class="project__plate" src="/plates/imposter.svg" width="800" height="600" loading="lazy" alt="Ink illustration of fanned playing cards, one marked Imposter." />
+                <div class="project__copy">
+                  <p class="label">Localized social guessing game</p>
+                  <p>A face-to-face, pass-the-phone game for groups. Players privately receive a shared secret word, or the Imposter role with a broad hint, then exchange clues and vote. It has shuffled player order, country-specific word collections, English transliterations of regional terms, custom word sets, private voting and tournament scoring. I contributed to ideation, planning, interface and game-flow design, implementation and hosting.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="project" data-plate="/plates/daraz.svg">
+            <button class="project__row" type="button" aria-expanded="false" aria-controls="proj-5">
+              <span class="project__no">05</span>
+              <span class="project__title">Daraz Price Tracker</span>
+              <span class="project__tags">Python · Web automation · Email</span>
+              <span class="project__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </button>
+            <div class="project__detail" id="proj-5">
+              <div class="project__detail-inner">
+                <img class="project__plate" src="/plates/daraz.svg" width="800" height="600" loading="lazy" alt="Ink illustration of a falling price curve reaching a target and sending an email." />
+                <div class="project__copy">
+                  <p class="label">Web automation</p>
+                  <p>Repeatedly checks a Daraz product listing against a target price and sends an email notification when the desired price is reached.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="project" data-plate="/plates/proposal.svg">
+            <button class="project__row" type="button" aria-expanded="false" aria-controls="proj-6">
+              <span class="project__no">06</span>
+              <span class="project__title">Proposal Generation System</span>
+              <span class="project__tags">Scope · Solution · Client-ready</span>
+              <span class="project__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </button>
+            <div class="project__detail" id="proj-6">
+              <div class="project__detail-inner">
+                <img class="project__plate" src="/plates/proposal.svg" width="800" height="600" loading="lazy" alt="Ink illustration of scope, solution and timeline cards flowing into a finished proposal document." />
+                <div class="project__copy">
+                  <p class="label">Proposal automation</p>
+                  <p>A system for generating client proposals: project scope and solution information go in, and organised, client-ready proposal material comes out.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="project" data-plate="/plates/web.svg">
+            <button class="project__row" type="button" aria-expanded="false" aria-controls="proj-7">
+              <span class="project__no">07</span>
+              <span class="project__title">Web Development</span>
+              <span class="project__tags">Client websites · Requirements</span>
+              <span class="project__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+            </button>
+            <div class="project__detail" id="proj-7">
+              <div class="project__detail-inner">
+                <img class="project__plate" src="/plates/web.svg" width="800" height="600" loading="lazy" alt="Ink illustration of a website layout in a browser window beside the same site on a phone." />
+                <div class="project__copy">
+                  <p class="label">Professional work · Genese Solution</p>
+                  <p>I develop websites for clients in India and take part in the client-facing discussions around them: understanding what the client needs and communicating the solution.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TOOLKIT ============ -->
+    <section class="section toolkit" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="marquee" aria-hidden="true" data-marquee>
+        <div class="marquee__row" data-dir="1"></div>
+        <div class="marquee__row marquee__row--outline" data-dir="-1"></div>
+      </div>
+
+      <p class="section-label label" data-reveal><span>04</span><span>Toolkit</span></p>
+      <h2 class="display display--stair" id="toolkit-title" data-lines>
+        <span class="ml"><span>What I</span></span>
+        <span class="ml ml--indent"><span>work with</span></span>
+      </h2>
+
+      <div class="skills" data-stagger>
+        <div class="skills__group" data-reveal>
+          <h3 class="label">AI &amp; Integrations</h3>
+          <ul><li>RAG pipelines</li><li>Generative AI applications</li><li>Agentic AI &amp; tool orchestration</li><li>AI workflow automation</li><li>API &amp; MCP integration</li><li>Chatbot integration</li></ul>
+        </div>
+        <div class="skills__group" data-reveal>
+          <h3 class="label">Python &amp; Automation</h3>
+          <ul><li>BeautifulSoup</li><li>Selenium</li><li>Tkinter</li><li>Pandas</li><li>Pydantic</li><li>Jinja templating</li><li>File handling &amp; mail merge</li></ul>
+        </div>
+        <div class="skills__group" data-reveal>
+          <h3 class="label">Web &amp; Data</h3>
+          <ul><li>HTML, CSS, JavaScript</li><li>Bootstrap</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+        </div>
+        <div class="skills__group" data-reveal>
+          <h3 class="label">Cloud</h3>
+          <ul><li>AWS EC2</li><li>Amazon S3</li><li>VPS</li><li>Hosting, storage &amp; deployment</li></ul>
+        </div>
+        <div class="skills__group" data-reveal>
+          <h3 class="label">Professional</h3>
+          <ul><li>Workflow mapping &amp; implementation</li><li>Client communication</li><li>Proposal preparation</li><li>Technical instruction</li><li>Partnership &amp; sponsorship outreach</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section education" id="education" aria-labelledby="edu-title">
+      <p class="section-label label" data-reveal><span>05</span><span>Education</span></p>
+      <div class="edu">
+        <h2 class="display display--stair" id="edu-title" data-lines>
+          <span class="ml"><span>Education</span></span>
+          <span class="ml ml--indent"><span>&amp; Community</span></span>
+        </h2>
+
+        <article class="edu__degree" data-reveal>
+          <p class="label">Degree · In progress</p>
+          <h3>Bachelor of Engineering in Information Technology</h3>
+          <p>Nepal College of Information Technology (NCIT)<br />Pokhara University</p>
+        </article>
+
+        <div class="edu__lists" data-stagger>
+          <div class="edu__list" data-reveal>
+            <h3 class="label">Affiliations</h3>
+            <ul>
+              <li><span>Executive Committee Member</span><span>AWS User Group Nepal</span></li>
+              <li><span>AWS Student Builder</span><span>NCIT</span></li>
+              <li><span>Student Member</span><span>IEEE</span></li>
+            </ul>
+          </div>
+          <div class="edu__list" data-reveal>
+            <h3 class="label">Teaching &amp; training</h3>
+            <ul>
+              <li><span>8-hour hands-on MCP business-assistant workshop</span><span>Trainees, Genese Solution</span></li>
+              <li><span>English Instructor, Grade 11</span><span>Himalaya College, Koteshwor</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-contact>
+      <svg class="contact__flood" aria-hidden="true" data-flood></svg>
+      <div class="contact__inner">
+        <p class="section-label label" data-reveal><span>06</span><span>Contact</span></p>
+        <h2 class="display contact__title" id="contact-title" data-lines>
+          <span class="ml"><span>Let’s build</span></span>
+          <span class="ml ml--indent"><span>something useful.</span></span>
+        </h2>
+
+        <div class="contact__row" data-stagger>
+          <a class="contact__email" href="mailto:pranjalsapkota77@gmail.com" data-reveal>
+            <span class="contact__email-text">pranjalsapkota77@gmail.com</span>
+            <span class="contact__email-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </a>
+          <ul class="contact__links" data-reveal>
+            <li><a href="https://www.linkedin.com/in/pranjal-sapkota-11b5b840b/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/codedbypranjal" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.instagram.com/pranjal.spk__/" target="_blank" rel="noopener" aria-label="Instagram, @pranjal.spk__">Instagram <span aria-hidden="true">↗</span></a></li>
+            <li><button type="button" data-chat-open aria-haspopup="dialog" aria-controls="chat">Ask the assistant <span aria-hidden="true">→</span></button></li>
+          </ul>
+        </div>
+
+        <footer class="footer label">
+          <span>© 2026 Pranjal Sapkota</span>
+          <span>Designed &amp; built in Nepal</span>
+          <span data-clock="long">Nepal</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

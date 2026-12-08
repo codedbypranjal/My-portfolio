@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Base: tokens, reset, type primitives, shared utilities
+   ========================================================================== */
+html, body { background: var(--bg); color: var(--fg); }
+
+:root {
+  /* Colour tokens: midnight blue + cream (Midnight Editorial). */
+  --bg: #0b1626;
+  --fg: #efe7d6;
+  --fg-2: color-mix(in srgb, var(--fg) 74%, transparent);
+  --muted: #8e9cb3;
+  --dim: #4f607d;
+  --line: color-mix(in srgb, var(--fg) 13%, transparent);
+  --line-soft: color-mix(in srgb, var(--fg) 5%, transparent);
+  --ink: #13253f;          /* project plate / preview background */
+  --paper: #efe7d6;        /* contact flood colour */
+  --on-paper: #0b1626;     /* text on the flood */
+  --surface: #102039;      /* assistant panel */
+  --surface-2: #1a3152;    /* user message bubble */
+  --scrim: rgba(4, 10, 20, .6);
+  --ink-body: #173a6e;     /* hero ink */
+  --ink-line: 239, 231, 214; /* hero hidden-art lines (r, g, b) */
+
+  --font: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --pad: clamp(20px, 3.4vw, 52px);
+  --edge: clamp(14px, 1.1vw, 18px);
+
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);
+  --ease-std: cubic-bezier(.25, .1, .25, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+
+::selection { background: color-mix(in srgb, var(--fg) 88%, transparent); color: var(--bg); }
+
+:focus-visible { outline: 1.5px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; left: 16px; top: 16px; z-index: 300;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--fg); color: var(--bg); font-weight: 600; font-size: 14px;
+  transform: translateY(-160%); transition: transform .3s var(--ease-expo);
+}
+.skip-link:focus-visible { transform: none; }
+
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Micro-labels: mono, tracked, muted. */
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Masked line: the clip box for split-line entrances (padding protects descenders). */
+.ml { display: block; overflow: hidden; padding: .04em .12em .16em; margin: -.04em -.12em -.16em; }
+.ml > span { display: block; will-change: transform; }
+
+/* Paper grain over everything (static tile, cheap). */
+.grain {
+  position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .55;
+  background-size: 220px 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
+}
+
+/* Before fonts + first ink frame are ready, keep the hero chrome hidden (motion users only). */
+.preload .site-header,
+.preload .hero__layout,
+.preload .hero__rule,
+.preload .hero__hint,
+.preload .hero__portrait { visibility: hidden; }
+
+/* Generic in-view reveal (IntersectionObserver adds .is-in). Hidden only when motion is allowed. */
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(var(--x, 0px), var(--y, 28px), 0);
+  transition: opacity var(--dur, .9s) var(--ease-std) var(--d, 0s),
+              transform var(--dur, .9s) var(--ease-expo) var(--d, 0s);
+}
+.motion [data-reveal].is-in { opacity: 1; transform: none; }

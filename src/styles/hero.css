@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Hero: ink canvas, hairline, asymmetric name, stacked statement
+   ========================================================================== */
+main { position: relative; z-index: 1; }
+
+.hero {
+  --hero-bottom: clamp(96px, 13.5vh, 134px);
+  --split: 66.4%;
+  --name-size: clamp(64px, 12.6vw, 240px);
+  /* Portrait: anchored to the bottom, its right edge near the hairline. */
+  --photo-h: min(88%, 980px);
+  --photo-right: calc(100% - var(--split) + 8px);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.hero__ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+.hero__rule {
+  position: absolute; z-index: 1;
+  left: var(--split); top: var(--edge); bottom: var(--hero-bottom);
+  width: 1px;
+  background: color-mix(in srgb, var(--fg) 82%, transparent);
+  transform-origin: 50% 0;
+}
+
+.hero__layout { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hero__layout a { pointer-events: auto; }
+
+/* Large cut-out portrait: sits between the ink (behind) and the type (in front). */
+.hero__portrait {
+  position: absolute; z-index: 1;
+  right: var(--photo-right); bottom: 0;
+  height: var(--photo-h);
+  margin: 0;
+  pointer-events: none;
+  /* Fade the cropped torso into the page instead of a hard cut at the hero's edge. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 97%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 97%);
+}
+.hero__portrait img { height: 100%; width: auto; max-width: none; }
+
+/* Name, anchored to the bottom-left corner. Editorial serif (roman + italic) so it never reads as part of the statement. */
+.hero__id {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--hero-bottom);
+}
+.hero__name {
+  margin-left: -.035em;
+  margin-bottom: -.15em;
+  font-family: var(--serif);
+  font-size: var(--name-size);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.hero__name-line { display: block; white-space: nowrap; will-change: filter, transform; }
+.hero__name-line--offset { padding-left: 1.36em; margin-top: .1em; font-style: italic; }
+
+.hero__side {
+  position: absolute;
+  left: calc(var(--split) + 20px); right: var(--edge);
+  top: var(--edge); bottom: var(--hero-bottom);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.hero__top { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(26px, 5.4vh, 60px); }
+.hero__meta { font-size: 14px; font-weight: 600; line-height: 1.16; letter-spacing: -0.015em; }
+.hero__meta > span { display: block; }
+.hero__meta--end { text-align: right; }
+.hero__meta-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: clamp(10px, 1.6vh, 18px); }
+.hero__intro { max-width: 34ch; font-size: 15px; line-height: 1.5; color: var(--fg-2); text-wrap: pretty; }
+
+.hero__statement {
+  font-size: clamp(40px, 5.1vw, 98px);
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -0.05em;
+}
+.hero__statement .ml > span { white-space: nowrap; }
+
+.hero__hint {
+  position: absolute; z-index: 2; left: 50%; bottom: calc(var(--hero-bottom) * .46);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: opacity .8s var(--ease-std);
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .hero__hint { display: none; } }
+
+/* Rolling text link */
+.link-roll {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding-bottom: 7px;
+  font-size: 14px; font-weight: 600; letter-spacing: -0.015em;
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 30%, transparent);
+  transition: border-color .4s var(--ease-std);
+}
+.link-roll:hover { border-color: color-mix(in srgb, var(--fg) 90%, transparent); }
+.link-roll__label { display: block; height: 18px; overflow: hidden; }
+.link-roll__track { display: flex; flex-direction: column; transition: transform .6s var(--ease-expo); }
+.link-roll__track > span { display: block; height: 18px; line-height: 18px; }
+.link-roll:hover .link-roll__track, .link-roll:focus-visible .link-roll__track { transform: translateY(-50%); }
+.link-roll svg { transition: transform .6s var(--ease-expo); }
+.link-roll:hover svg, .link-roll:focus-visible svg { transform: rotate(-45deg); }
+
+/* ---- Tablet / phone: stack the columns, keep the asymmetry ---- */
+@media (max-width: 860px) {
+  .hero {
+    --hero-bottom: 78px;
+    --name-size: clamp(60px, 19.5vw, 150px);
+    --photo-h: 48%;
+    --photo-right: -6%;
+    min-height: 620px;
+  }
+  .hero__rule { display: none; }
+  .hero__name-line--offset { padding-left: .62em; }
+  /* Copy stacks at the top; the portrait and name share the lower half. */
+  .hero__side {
+    left: var(--edge); right: var(--edge);
+    top: 74px; bottom: auto;
+    justify-content: flex-start; gap: 26px;
+  }
+  .hero__top { gap: 18px; }
+  .hero__intro { max-width: 34ch; font-size: 14.5px; }
+  .hero__statement { font-size: clamp(36px, 10.4vw, 72px); }
+  .hero__meta { font-size: 13px; }
+}
+
+@media (max-height: 640px) and (min-width: 861px) {
+  .hero__intro { display: none; }
+}
+/* Short phones: the portrait needs the room the intro used. */
+@media (max-height: 760px) and (max-width: 860px) {
+  .hero__intro { display: none; }
+}

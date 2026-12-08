@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"><defs><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .93  0 0 0 0 .89  0 0 0 0 .8  0 0 0 .09 0"/></filter></defs><rect width="800" height="600" fill="#13253f"/><g fill="none" stroke="#efe7d6" stroke-linecap="round" stroke-linejoin="round" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" letter-spacing="2.2">
+<text x="44" y="60" fill="#efe7d6" stroke="none" opacity=".55">04 / IMPOSTER-KO</text>
+<g stroke-width="2">
+<g transform="rotate(-22 400 520)"><rect x="300" y="170" width="170" height="240" rx="12" fill="#13253f"/><text x="322" y="206" fill="#efe7d6" stroke="none" font-size="11">WORD</text><path d="M330 300c20-24 40 24 60 0s40 24 60 0" stroke-width="2.2"/></g>
+<g transform="rotate(-8 400 520)"><rect x="310" y="160" width="170" height="240" rx="12" fill="#13253f"/><text x="332" y="196" fill="#efe7d6" stroke="none" font-size="11">WORD</text><path d="M340 290c20-24 40 24 60 0s40 24 60 0" stroke-width="2.2"/></g>
+<g transform="rotate(7 400 520)"><rect x="320" y="160" width="170" height="240" rx="12" fill="#efe7d6" stroke="none"/><text x="342" y="196" font-size="11" letter-spacing="2.2" fill="#13253f">IMPOSTER</text><text x="383" y="318" font-size="88" fill="#13253f" font-family="Georgia, serif">?</text><text x="342" y="380" font-size="10" letter-spacing="1.6" fill="#13253f">BROAD HINT</text></g>
+<g transform="rotate(21 400 520)"><rect x="330" y="170" width="170" height="240" rx="12" fill="#13253f"/><text x="352" y="206" fill="#efe7d6" stroke="none" font-size="11">WORD</text><path d="M360 300c20-24 40 24 60 0s40 24 60 0" stroke-width="2.2"/></g>
+</g>
+<text x="44" y="556" fill="#efe7d6" stroke="none" opacity=".55">PASS THE PHONE · CLUE · VOTE</text>
+<text x="560" y="556" fill="#efe7d6" stroke="none" opacity=".55">LOCAL WORD SETS</text>
+</g><rect width="800" height="600" filter="url(#n)"/></svg>
