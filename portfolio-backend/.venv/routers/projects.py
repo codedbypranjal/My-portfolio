@@ -7,8 +7,8 @@ router=APIRouter(prefix="/projects")  #any router with this prefix will be acces
 def list_projects(limit: int = 10):
     return projects[:limit]
 
-@router.get('/{int:id}')
-def get_project(int:id):
+@router.get('/{id:int}')
+def get_project(id:int):
     for project in projects:
         if project['id'] == id:
             return project

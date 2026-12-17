@@ -1,12 +1,10 @@
 from fastapi import FastAPI,Body,HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from data import profile,skills,projects
-from config import ALLOWED_ORIGIN
+from config import ALLOWED_ORIGIN,LLM_API_KEY
 from schemas import ChatRequest
 from routers.profile import router as profile_router
 from routers.projects import router as projects_router
-
-
 
 app=FastAPI()
 app.include_router(profile_router)
@@ -20,6 +18,8 @@ app.add_middleware(
 )   
 @app.get("/")
 def home():
+    
+
     # print('home() was called')
     return {"message": "Hello, World!"}
 
