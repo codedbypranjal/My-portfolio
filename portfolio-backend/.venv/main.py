@@ -4,10 +4,13 @@ from data import profile,skills,projects
 from config import ALLOWED_ORIGIN
 from schemas import ChatRequest
 from routers.profile import router as profile_router
+from routers.projects import router as projects_router
+
 
 
 app=FastAPI()
 app.include_router(profile_router)
+app.include_router(projects_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -56,16 +59,6 @@ def hello():
 
 
 
-@app.get('/projects')
-def list_projects(limit : int = 10):
-    return projects[:limit]
-
-@app.get('/projects/{project_id}')
-def get_project(project_id:int):
-    for project in projects:
-        if project['id'] == project_id:
-            return project
-    raise HTTPException(status_code=404, detail="Project not found")
 
 @app.post('/chat')
 def chat(request:ChatRequest):
