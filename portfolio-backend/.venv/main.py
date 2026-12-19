@@ -55,6 +55,6 @@ def hello():
     return {"message": "Hello, World!, iam from /hello"}
 
 @app.post('/chat')
-async def chat(request:ChatRequest):
-    reply=await ask_llm(request.message)
+def chat(request:ChatRequest):
+    reply=ask_llm(request.message,request.history)
     return {'reply':reply}
