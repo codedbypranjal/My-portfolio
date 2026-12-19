@@ -6,6 +6,7 @@ from schemas import ChatRequest
 from routers.profile import router as profile_router
 from routers.projects import router as projects_router
 from llm import ask_llm
+from rag import retrieve,load_chunks
 
 app=FastAPI()
 app.include_router(profile_router)
@@ -54,7 +55,10 @@ def intro():
 def hello():
     return {"message": "Hello, World!, iam from /hello"}
 
+
+chunks=load_chunks("knowledge.md")
 @app.post('/chat')
 def chat(request:ChatRequest):
-    reply=ask_llm(request.message,request.history)
+    context_chunks=retrieve(request.message,chunks)
+    reply=ask_llm(request.message,request.history,context_chunks)
     return {'reply':reply}
