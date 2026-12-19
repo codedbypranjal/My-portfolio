@@ -1,10 +1,11 @@
 from fastapi import FastAPI,Body,HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from data import profile,skills,projects
-from config import ALLOWED_ORIGIN,LLM_API_KEY
+from config import ALLOWED_ORIGIN
 from schemas import ChatRequest
 from routers.profile import router as profile_router
 from routers.projects import router as projects_router
+from llm import ask_llm
 
 app=FastAPI()
 app.include_router(profile_router)
@@ -53,15 +54,7 @@ def intro():
 def hello():
     return {"message": "Hello, World!, iam from /hello"}
 
-
-
-
-
-
-
-
 @app.post('/chat')
-def chat(request:ChatRequest):
-    print("chat() was called") 
-    # Here you can implement your chat logic, for now, we will just echo the message
-    return {"response": f"Hey {request.username}!, you said: {request.message}"}
+async def chat(request:ChatRequest):
+    reply=await ask_llm(request.message)
+    return {'reply':reply}
