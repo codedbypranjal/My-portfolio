@@ -2,13 +2,11 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-
-
-
-
 ALLOWED_ORIGIN = os.getenv("ALLOWED_ORIGIN", "http://127.0.0.1:5000")
-LLM_API_KEY = os.getenv("LLM_API_KEY")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL") 
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL") or "http://localhost:11434"
 
-if  LLM_API_KEY is None:
+
+if  OLLAMA_MODEL is None:
      raise ValueError("LLM_API_KEY is not set in the environment variables. Please set it before running the application.")
-print("Key loaded:", LLM_API_KEY is not None)
+print("Key loaded:", OLLAMA_MODEL is not None)
